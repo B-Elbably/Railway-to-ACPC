@@ -23,11 +23,13 @@ DIR4 = ((-1, 0), (0, 1), (1, 0), (0, -1))
 DIR8 = ((-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1))
 MOD = 10 ** 9 + 7
 
-
-n = II()
-ans = 0
-for i in range(1, n + 1):
-    # ans += (i + 1) ** 2;
-    # ans -= (i - 1) ** 2;
-    print(2 * i * (i + 1))
-print(2 * n * (n + 1))
+for _ in range(II()):
+    r, s, p = MII()
+    mx = max(r, s, p)
+    n = r + s + p
+    if mx == r:
+        print("P" * n)
+    elif mx == s:
+        print("R" * n)
+    else:
+        print("S" * n)
