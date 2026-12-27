@@ -25,17 +25,15 @@ void solve() {
     for (int i = 0; i < n; ++i) {
         for (int j = 0; j < m; ++j) {
             vector<int> b;
-            for (int i = 0; i < 4; ++i) {
-                int x = i + dx[i];
-                int y = j + dy[i];
+            for (int u = 0; u < 4; ++u) {
+                int x = i + dx[u];
+                int y = j + dy[u];
                 if (x >= 0 && x < n && y >= 0 && y < m) {
                     b.push_back(a[x][y]);
                 }
             }
             sort(all(b));
-            if (a[i][j] > b.back()) {
-                a[i][j] = b.back();
-            }
+            a[i][j] = min(a[i][j], b.back());
         }
     }
     for (int i = 0; i < n; ++i) {
