@@ -1,37 +1,63 @@
+<div align="center">
+
 # Railway-to-ACPC
 
-Personal competitive-programming workspace: fast access to contest-ready templates, solved problems, and a small set of maintenance scripts.
+**A competitive programming workspace: contest-ready C++ templates, 870+ solved problems and automation scripts.**
 
-Key facts
-- Primary language: C++
-- Total files: 934 (879 .cpp, 42 .py)
+![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
 
-Online judges (solutions present in this repo)
-- Codeforces
-- AtCoder
-- CSES
-- SPOJ
-- USACO
-- Other (misc. platforms)
-- LeetCode (included in index for practice)
+</div>
 
-Essential folders
-- `solved/` — solutions organized by judge and topic
-- `knowledge/` — reusable algorithms and templates
-- `GYMs/` — contest archives and gym problems
+## Why
 
-Quick commands
-- Build active C++ file (VS Code task): use the `C/C++: gcc build active file` task
-- Run organizer script:
+Preparing for national-level contests takes volume and organization. This repo is the training archive behind that preparation: the solutions, the reusable algorithms and the scripts that keep a growing pile of files in order.
+
+## Key features
+
+- **870+ solutions** sorted by judge (Codeforces, CSES, AtCoder, USACO, SPOJ and more) and then by round or topic
+- **50+ C++ templates** for graphs, trees, range queries, number theory, geometry and DP in `knowledge/`
+- **Workspace automation:** a Python organizer and Bash wrapper that file new solutions automatically
+- **Stress-testing kit:** brute-force, generator and `stress.sh` tools in `testing/`
+
+## Quick start
 
 ```bash
-python3 cph.py
-./organize.sh
+git clone https://github.com/B-Elbably/Railway-to-ACPC.git
+cd Railway-to-ACPC
+./tools/organize.sh all --dry-run   # preview what the organizer would move
 ```
 
-Notes
-- This repository is maintained as a personal training archive. Add a `LICENSE` or `CONTRIBUTING.md` if you plan public collaboration.
+## Usage
 
----
+New solutions start in the repository root. The organizer files them into `solved/`. The scripts find the repo root themselves, so run them from any directory:
 
-Want me to add a `CONTRIBUTING.md` and an MIT `LICENSE`, or generate a small CI workflow to run basic builds? Reply with your choice.
+```bash
+./tools/organize.sh                 # move + sort + clean + stats
+./tools/organize.sh road-to-2027    # root .cpp files -> solved/road to 2027/<name>/main.cpp
+python3 tools/cph.py stats          # run organizer commands directly (move, sort, clean, stats, fetch)
+```
+
+`tools/orgainze.sh` is a shortcut that forwards to `organize.sh`.
+
+## Project structure
+
+| Folder | Contents |
+| --- | --- |
+| `solved/` | Solutions grouped by judge (`cf`, `cses`, `atcoder`, `usaco`, `spoj`, `lightoj`, `vjudge`, `other`) and then by round or topic; `road to 2027/` holds current practice |
+| `knowledge/` | Reusable algorithms and templates: graphs, trees, range queries, number theory, geometry, DP, misc |
+| `GYMs/` | Contest archives and gym problems |
+| `Topics-Sheets/` | Topic-based problem sheets (ACPC easy, geometry from CF and CSES) |
+| `backlog/` | `have_to_study/` (problems to revisit), `skipped/` and `ignored/` (problems set aside) |
+| `problem-setting/` | Generator and solution for problem-setting practice |
+| `testing/` | Stress-testing tools (brute force, generators, `stress.sh`) and a Python scratch template |
+| `boards/` | Whiteboard notes from sessions |
+| `tools/` | `cph.py` (the organizer) and the `organize.sh` wrapper |
+
+> [!NOTE]
+> Compiled binaries from the CPH-NG extension (`.cph-ng/`) are not tracked.
+
+## Contact
+
+Maintained by [Belal Elbably](https://github.com/B-Elbably) · [LinkedIn](https://linkedin.com/in/elbably) · [Codeforces](https://codeforces.com/profile/Belal.echo)
