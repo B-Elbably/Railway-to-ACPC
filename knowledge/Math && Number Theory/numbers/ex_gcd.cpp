@@ -49,6 +49,7 @@ int extended_gcd(int a, int b, int &x, int &y) {
 
 
 // TODO: find any solution of ax + by = c
+// return gcd(a, b) if solution exists, otherwise -1
 int linear_diophantine(int a, int b, int c, int &x, int &y) {
     int g = extended_gcd(a, b, x, y);
     if (c % g != 0) {

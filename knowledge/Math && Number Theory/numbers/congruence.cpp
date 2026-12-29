@@ -1,7 +1,5 @@
 #include <bits/stdc++.h>
 using namespace std;
-// import from ex_gcd.cpp
-#include "ex_gcd.cpp"
 
 #define int long long
 #define all(x) (x).begin(), (x).end()
@@ -38,16 +36,25 @@ using namespace std;
     Let g = gcd(a, n)
 */
 
-// returns all solutions of ax ≡ b (mod n)
+int extended_gcd(int a, int b, int &x, int &y) {
+    if (b == 0) { x = 1; y = 0; return a; }
+    int x1, y1;
+    int g = extended_gcd(b, a % b, x1, y1);
+    x = y1;
+    y = x1 - (a / b) * y1;
+    return g;
+}
+
+// all x in [0, n-1] with ax ≡ b (mod n), n > 0
 vector<int> modular_equation(int a, int b, int n) {
-    int g = gcd(a, n);
-    if (b % g) return {};
+    a = (a % n + n) % n;
+    b = (b % n + n) % n;
     int x, y;
-    extended_gcd(a / g, n / g, x, y);
-    n /= g;
-    x = (x % n + n) % n;
-    x = (x * (((b / g) % n) + n)) % n;
+    int g = extended_gcd(a, n, x, y);
+    if (b % g) return {};
+    int step = n / g;
+    int x0 = (__int128)((x % step + step) % step) * (b / g) % step;
     vector<int> ans(g);
-    for (int i = 0; i < g; ++i) ans[i] = x + i * n;
+    for (int i = 0; i < g; ++i) ans[i] = x0 + i * step;
     return ans;
 }
