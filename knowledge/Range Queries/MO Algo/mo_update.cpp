@@ -158,7 +158,7 @@ struct MoWithUpdates {
 
 void solve() {
     int n, q;
-    if (!(cin >> n >> q)) return;
+    cin >> n >> q;
 
     vector<int> a(n);
     vector<int> cur_a(n); // keeps track of the current values of the array to record update histories

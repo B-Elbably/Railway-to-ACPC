@@ -181,7 +181,7 @@ struct MoTree {
 
 void solve() {
     int n, q;
-    if (!(cin >> n >> q)) return;
+    cin >> n >> q;
 
     vector<int> values(n);
     for (int i = 0; i < n; ++i) {

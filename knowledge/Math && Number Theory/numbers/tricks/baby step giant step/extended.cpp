@@ -63,7 +63,8 @@ int extBSGS(int a, int b, int m) {
 
 bool solve() {
     int x, z, k;
-    if (!(cin >> x >> z >> k) || (!x && !z && !k)) return false;
+    cin >> x >> z >> k;
+    if (!x && !z && !k) return false;
     
     int ans = extBSGS(x, k, z);
     if (ans == -1) {
